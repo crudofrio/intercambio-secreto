@@ -107,7 +107,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   align-items: center;
   height: 22px;
-  margin: 0 72px 8px 4px;
+  margin: 0 168px 8px 4px;
   position: relative;
 }
 
@@ -537,22 +537,47 @@ footer a { color: #f3d48a; }
   position: fixed;
   z-index: 40;
   top: calc(10px + env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+  right: max(10px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
   border: 2px solid #f3d48a;
-  background: #6e1422;
-  color: #f3d48a;
+  background: rgba(74, 16, 24, 0.92);
+  color: #fff6e8;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-  display: grid;
-  place-items: center;
+}
+
+.music-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.music:not(.is-on) .music-icon::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-32deg);
 }
 
 .music.is-on {
   background: #f3d48a;
   color: #6e1422;
 }
+
+.music strong { font-weight: 800; }
 
 .sr {
   position: absolute;

@@ -66,10 +66,13 @@
   </div>
 
   <audio id="bgm" loop preload="none" src="audio/jingle-bells.mp3"></audio>
-  <button type="button" id="music" class="music" aria-pressed="false" aria-label="Poner música navideña">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-      <path fill="currentColor" d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.2l10-2v9.35a2.5 2.5 0 1 1-2-2.45V7.1l-6 1.2v9.2z"/>
-    </svg>
+  <button type="button" id="music" class="music is-on" aria-pressed="true" aria-label="Música: sí. Toca para apagarla.">
+    <span class="music-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <path fill="currentColor" d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.2l10-2v9.35a2.5 2.5 0 1 1-2-2.45V7.1l-6 1.2v9.2z"/>
+      </svg>
+    </span>
+    <span class="music-label">Música: <strong id="music-state">sí</strong></span>
   </button>
 
   <script src="js/pure.js"></script>

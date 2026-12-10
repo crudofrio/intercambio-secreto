@@ -68,7 +68,7 @@ Si a alguien se le olvida la clave, Leonardo la reinicia y esa persona crea otra
 
 Fuente: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jingle_Bells_(90bpm)_(Kevin_MacLeod)_(ISRC_USUAN1100187).oga) y [incompetech](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100187).
 
-Se pasó de Ogg a MP3 mono a 80 kbps (1,4 MB) para que suene en el celular. No arranca sola: el primer toque la prende y el botón de la nota la silencia. La nieve se apaga si el celular pide menos movimiento.
+Se pasó de Ogg a MP3 mono a 80 kbps (1,4 MB) para que suene en el celular. No arranca sola: el primer toque la prende. Arriba dice **Música: sí / no**; si la apagas, el celular lo recuerda y no vuelve a sonar sola. La nieve se apaga si el celular pide menos movimiento.
 
 Tipografía: Nunito y Playfair Display, licencia SIL Open Font License (`public/fonts/OFL.txt`).
 

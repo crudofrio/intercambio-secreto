@@ -735,55 +735,79 @@
     }
   }
 
+  const MUSIC_KEY = "intercambio-secreto-musica";
+
+  function musicPreference() {
+    try {
+      const value = localStorage.getItem(MUSIC_KEY);
+      if (value === "no" || value === "si") return value;
+    } catch (_error) {
+      /* el celular puede bloquear el almacenamiento */
+    }
+    return "si";
+  }
+
+  function saveMusicPreference(value) {
+    try {
+      localStorage.setItem(MUSIC_KEY, value);
+    } catch (_error) {
+      /* seguimos igual en esta visita */
+    }
+  }
+
   function setupMusic() {
     const audio = document.getElementById("bgm");
     const button = document.getElementById("music");
-    let started = false;
+    const stateLabel = document.getElementById("music-state");
+    let enabled = musicPreference() !== "no";
     let playing = false;
 
     function paint() {
-      button.classList.toggle("is-on", playing);
-      button.setAttribute("aria-pressed", playing ? "true" : "false");
-      button.setAttribute("aria-label", playing ? "Silenciar la música" : "Poner música navideña");
+      button.classList.toggle("is-on", enabled);
+      button.setAttribute("aria-pressed", enabled ? "true" : "false");
+      button.setAttribute(
+        "aria-label",
+        enabled ? "Música: sí. Toca para apagarla." : "Música: no. Toca para prenderla.",
+      );
+      if (stateLabel) stateLabel.textContent = enabled ? "sí" : "no";
     }
 
-    function startFromGesture() {
-      if (started) return;
-      started = true;
+    function startPlayback() {
       audio.volume = 0.35;
       const pending = audio.play();
-      if (pending) {
-        pending.then(() => {
-          playing = true;
-          paint();
-        }).catch(() => {
-          started = false;
-        });
+      if (!pending) {
+        playing = true;
+        return;
       }
+      pending.then(() => {
+        playing = true;
+        paint();
+      }).catch(() => {
+        playing = false;
+      });
+    }
+
+    function stopPlayback() {
+      audio.pause();
+      playing = false;
     }
 
     document.addEventListener("pointerdown", (event) => {
+      if (!enabled || playing) return;
       if (event.target.closest("#music")) return;
-      startFromGesture();
+      startPlayback();
     });
 
     button.addEventListener("click", (event) => {
       event.stopPropagation();
-      if (!started) {
-        startFromGesture();
-        return;
-      }
-      if (playing) {
-        audio.pause();
-        playing = false;
-      } else {
-        audio.play().then(() => {
-          playing = true;
-          paint();
-        }).catch(() => {});
-      }
+      enabled = !enabled;
+      saveMusicPreference(enabled ? "si" : "no");
+      if (enabled) startPlayback();
+      else stopPlayback();
       paint();
     });
+
+    paint();
   }
 
   setupMusic();
