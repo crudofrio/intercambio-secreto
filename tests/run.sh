@@ -6,6 +6,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 
 node --test tests/pure.test.mjs
+python3 -m unittest tests.test_deseos.ParserTests
 
 if ! command -v pg_lsclusters >/dev/null 2>&1; then
   echo "Falta PostgreSQL para las pruebas del sorteo." >&2

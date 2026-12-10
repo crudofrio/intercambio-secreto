@@ -469,6 +469,36 @@ input.pin {
   font-family: "Playfair Display", Georgia, serif;
 }
 
+a.btn { text-decoration: none; }
+
+.wishes { margin-top: 18px; }
+.wishes > h2 { margin-bottom: 4px; }
+.doc-btn { margin-bottom: 8px; }
+
+.wish {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.wish h3 { margin-bottom: 6px; }
+.wish-text { font-weight: 700; }
+.wish-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(166, 124, 45, 0.35);
+  background: white;
+}
+.wish.is-featured {
+  margin-top: 4px;
+  padding: 12px;
+  border: 1px solid rgba(226, 182, 87, 0.85);
+  border-radius: 18px;
+  background: rgba(243, 212, 138, 0.18);
+}
+
 .admin { margin-top: 16px; }
 
 .admin > summary {

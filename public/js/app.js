@@ -3,10 +3,13 @@
   const config = window.INTERCAMBIO_CONFIG || {};
   const STORAGE = "intercambio-secreto-v1";
 
+  const DOC_URL = "https://docs.google.com/document/d/1MLtXjnbyZe2yH5vlK07FbvEsDxfCh_FN7Kc-5kkm5h0/edit";
+
   const state = {
     mode: "loading",
     lobby: null,
     session: null,
+    wishes: null,
     selected: null,
     offset: 0,
     modal: null,
@@ -146,6 +149,7 @@
     }).join("");
     return `<h2>¿Quién eres?</h2>
       <p>Toca tu nombre. La primera vez creas una clave de 4 números para que nadie más abra tu resultado.</p>
+      ${docButtonHtml()}
       <div class="names">${buttons}</div>
       <form data-form="typed">
         <label>O escribe tu nombre
@@ -302,6 +306,7 @@
         <button class="linkish" type="button" data-action="logout">Salir</button>
       </div>
       ${assignmentHtml(view)}
+      ${wishesHtml(view.myReceiver && view.myReceiver.slug)}
       ${revealHtml(view)}
       ${adminHtml()}
       ${state.modal ? modalHtml() : ""}`;
@@ -330,9 +335,84 @@
     </div>`;
   }
 
+  function docButtonHtml() {
+    const url = (state.wishes && state.wishes.doc_url) || DOC_URL;
+    return `<a class="btn doc-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Escribe tu deseo en el doc</a>`;
+  }
+
+  function safeWishSrc(src) {
+    return /^deseos\/img\/[a-z0-9-]+\.jpe?g$/.test(src || "") ? src : "";
+  }
+
+  function formatUpdated(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "";
+    try {
+      return `${new Intl.DateTimeFormat("es-EC", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "America/Guayaquil",
+      }).format(date)} (hora de Ecuador)`;
+    } catch (_error) {
+      return iso;
+    }
+  }
+
+  function wishItemsHtml(person) {
+    const items = person.items || [];
+    if (!items.length) return `<p class="hint">Todavía no ha puesto su deseo</p>`;
+    return items.map((item) => {
+      if (item.type === "image") {
+        const src = safeWishSrc(item.src);
+        if (!src) return "";
+        return `<img class="wish-img" src="${esc(src)}" alt="${esc(item.alt || `Deseo de ${person.name}`)}" loading="lazy" decoding="async">`;
+      }
+      return `<p class="wish-text">${esc(item.text)}</p>`;
+    }).join("");
+  }
+
+  function wishesHtml(assigneeSlug) {
+    const people = (state.wishes && state.wishes.people) || [];
+    if (!people.length) {
+      return `<section class="wishes"><h2>Deseos</h2>${docButtonHtml()}<p class="hint">Los deseos del documento aparecen aquí cuando se actualiza la página.</p></section>`;
+    }
+    const ordered = [];
+    if (assigneeSlug) {
+      const featured = people.find((person) => person.slug === assigneeSlug);
+      if (featured) ordered.push({ person: featured, featured: true });
+    }
+    people.forEach((person) => {
+      if (assigneeSlug && person.slug === assigneeSlug) return;
+      ordered.push({ person, featured: false });
+    });
+    const cards = ordered.map(({ person, featured }) => `
+      <article class="wish${featured ? " is-featured" : ""}">
+        ${featured ? `<p class="kicker">Su deseo</p>` : ""}
+        <h3>${esc(person.name)}</h3>
+        ${wishItemsHtml(person)}
+      </article>`).join("");
+    const updated = state.wishes.updated_at ? formatUpdated(state.wishes.updated_at) : "";
+    const when = updated ? `<p class="fine">Última actualización: ${esc(updated)}</p>` : "";
+    return `<section class="wishes"><h2>Deseos</h2>${docButtonHtml()}${when}${cards}</section>`;
+  }
+
   function setupHtml() {
     return `<h2>Falta conectar Supabase</h2>
-      <p>La página ya está, pero todavía no tiene la base. Leonardo: pega la URL y la clave anon en <strong>public/js/config.js</strong> y corre el SQL. Los pasos están en el README.</p>`;
+      <p>La página ya está, pero todavía no tiene la base. Leonardo: pega la URL y la clave anon en <strong>public/js/config.js</strong> y corre el SQL. Los pasos están en el README.</p>
+      ${wishesHtml(null)}`;
+  }
+
+  async function loadWishes() {
+    try {
+      const response = await fetch("deseos/deseos.json", { cache: "no-cache" });
+      if (!response.ok) {
+        state.wishes = null;
+        return;
+      }
+      state.wishes = await response.json();
+    } catch (_error) {
+      state.wishes = null;
+    }
   }
 
   function errorHtml() {
@@ -692,6 +772,7 @@
 
   async function boot() {
     state.modal = null;
+    await loadWishes();
     if (!pure.isConfigured(config)) {
       state.mode = "setup";
       render();

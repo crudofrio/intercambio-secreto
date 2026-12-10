@@ -62,6 +62,20 @@ La revelación por defecto es el **sábado 19 de diciembre de 2026, 11:30, hora 
 
 Si a alguien se le olvida la clave, Leonardo la reinicia y esa persona crea otra. Si se le olvida a Leonardo, entra a **Olvidé mi clave** con la frase de arranque.
 
+## Deseos
+
+Cada quien escribe lo que quiere en el [documento compartido](https://docs.google.com/document/d/1MLtXjnbyZe2yH5vlK07FbvEsDxfCh_FN7Kc-5kkm5h0/edit). La app no modifica ese documento: solo lo lee.
+
+El workflow de GitHub Pages lo baja (el zip público, con fotos) y lo publica junto con la página:
+
+- al hacer push a `main`
+- a las **08:00** y a las **20:00**, hora de Ecuador
+- cuando alguien corre el workflow a mano (**Actions → Publicar en GitHub Pages → Run workflow**)
+
+En la app, quien ya tiene sorteo ve primero el deseo de su persona. Si alguien todavía no escribió nada, dice «Todavía no ha puesto su deseo». En el doc, Angela es Agatica; si hay que cambiar ese nombre, está en `DOC_NAME_TO_SLUG` dentro de `scripts/sync_deseos.py`.
+
+El documento tiene que seguir compartido con «quien tenga el enlace». Si no, la importación falla y se queda la versión anterior de la página.
+
 ## Música
 
 «Jingle Bells» de Kevin MacLeod (incompetech.com), licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
@@ -81,3 +95,5 @@ Tipografía: Nunito y Playfair Display, licencia SIL Open Font License (`public/
 - Supabase gratis duerme el proyecto si nadie entra en unos 7 días. Ábrelo (la página o el dashboard) antes del 19 si el grupo estuvo en silencio.
 - La página es pública: quien tenga el link ve los nombres. El resultado de cada quien no.
 - En los registros del proyecto de Supabase puede quedar la clave que se envió. Solo los ve el dueño del proyecto.
+- Los deseos se actualizan dos veces al día (08:00 y 20:00, hora de Ecuador), no al instante. GitHub a veces atrasa unos minutos el horario. Tampoco se guardan en el repositorio: se arman al publicar la página.
+- El documento no está «publicado en la web» (`/pub` pide contraseña). Sirve el export por enlace. Un celular no puede leerlo directo por CORS.
