@@ -43,11 +43,11 @@ La clave anon es pública a propósito (va dentro de la página). La protección
 
 1. En el repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Entra a **Actions**. El workflow **Publicar en GitHub Pages** corre solo en cada push a `main`.
-3. Cuando esté en verde, la dirección es:
+3. La dirección, cuando el workflow esté en verde, es:
 
 **https://crudofrio.github.io/intercambio-secreto/**
 
-Si el primer intento falla porque no existe el entorno `github-pages`, vuelve a **Settings → Pages**, deja **GitHub Actions** como origen y pulsa **Re-run** en Actions.
+El workflow no puede prender Pages solo. En **Settings → Pages → Build and deployment** elige **GitHub Actions** y guarda. Luego en **Actions** abre el último **Publicar en GitHub Pages** y pulsa **Re-run**. Hasta hacer eso, el paso «Configurar Pages» falla con «Resource not accessible».
 
 ## 5. Primer uso
 
