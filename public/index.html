@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a1018">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Intercambio secreto de Navidad. Entra con tu nombre y tu clave.">
+  <title>Intercambio secreto</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <span style="--x:4%;--s:6px;--d:14s;--delay:-2s;--o:.8"></span>
+    <span class="icon" style="--x:12%;--s:14px;--d:18s;--delay:-9s;--o:.75">❄</span>
+    <span style="--x:20%;--s:5px;--d:12s;--delay:-4s;--o:.7"></span>
+    <span style="--x:28%;--s:8px;--d:16s;--delay:-11s;--o:.85"></span>
+    <span class="icon" style="--x:36%;--s:12px;--d:19s;--delay:-6s;--o:.7">❄</span>
+    <span style="--x:44%;--s:4px;--d:11s;--delay:-1s;--o:.65"></span>
+    <span style="--x:52%;--s:7px;--d:15s;--delay:-8s;--o:.8"></span>
+    <span class="icon" style="--x:60%;--s:16px;--d:21s;--delay:-13s;--o:.72">❄</span>
+    <span style="--x:68%;--s:5px;--d:13s;--delay:-3s;--o:.75"></span>
+    <span style="--x:76%;--s:8px;--d:17s;--delay:-10s;--o:.82"></span>
+    <span class="icon" style="--x:84%;--s:13px;--d:18s;--delay:-5s;--o:.7">❄</span>
+    <span style="--x:92%;--s:6px;--d:12s;--delay:-7s;--o:.78"></span>
+    <span style="--x:8%;--s:4px;--d:20s;--delay:-15s;--o:.6"></span>
+    <span style="--x:48%;--s:9px;--d:22s;--delay:-16s;--o:.7"></span>
+    <span style="--x:70%;--s:5px;--d:15s;--delay:-12s;--o:.66"></span>
+    <span class="icon" style="--x:24%;--s:11px;--d:19s;--delay:-14s;--o:.68">❄</span>
+  </div>
+
+  <div class="wrap">
+    <div class="lights" aria-hidden="true">
+      <i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i>
+      <i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i>
+      <i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i>
+    </div>
+
+    <header class="hero">
+      <svg class="tree" viewBox="0 0 64 78" width="76" height="92" aria-hidden="true">
+        <polygon points="32,14 46,32 40,32 54,48 36,48 50,64 14,64 28,48 10,48 24,32 18,32" fill="#1f6b45"/>
+        <rect x="28" y="64" width="8" height="10" rx="1.5" fill="#e2b657"/>
+        <polygon points="32,2 34.2,8.2 40.8,8.6 35.6,12.6 37.2,19 32,15.4 26.8,19 28.4,12.6 23.2,8.6 29.8,8.2" fill="#f3d48a"/>
+        <circle cx="32" cy="28" r="2.2" fill="#f3d48a"/>
+        <circle cx="24" cy="40" r="2.2" fill="#c73748"/>
+        <circle cx="40" cy="42" r="2.2" fill="#f3d48a"/>
+        <circle cx="32" cy="52" r="2.2" fill="#fff6e8"/>
+      </svg>
+      <p class="eyebrow">Navidad 2026</p>
+      <h1>Intercambio <em>secreto</em></h1>
+      <p class="tagline">Un regalo cada quien. El secreto se queda guardado hasta el día.</p>
+    </header>
+
+    <section id="countdown" class="countdown" aria-label="Cuenta regresiva para la revelación"></section>
+    <div id="card" class="card">
+      <p class="loading">Cargando…</p>
+      <noscript><p>Esta página necesita JavaScript para el sorteo.</p></noscript>
+    </div>
+
+    <footer>
+      <p>Música: «Jingle Bells» de Kevin MacLeod (<a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100187">incompetech.com</a>), licencia <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Pasada a MP3 para el celular.</p>
+    </footer>
+  </div>
+
+  <audio id="bgm" loop preload="none" src="audio/jingle-bells.mp3"></audio>
+  <button type="button" id="music" class="music" aria-pressed="false" aria-label="Poner música navideña">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M9 17.5a2.5 2.5 0 1 1-2-2.45V6.2l10-2v9.35a2.5 2.5 0 1 1-2-2.45V7.1l-6 1.2v9.2z"/>
+    </svg>
+  </button>
+
+  <script src="js/pure.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

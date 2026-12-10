@@ -1,0 +1,11 @@
+Jingle Bells
+Kevin MacLeod (incompetech.com)
+
+Licensed under Creative Commons: By Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Jingle_Bells_(90bpm)_(Kevin_MacLeod)_(ISRC_USUAN1100187).oga
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100187
+
+Cambio: se convirtió de Ogg Vorbis a MP3 mono, 80 kbps, para que suene en celulares y pese menos (1,4 MB). No se cambió la melodía.
