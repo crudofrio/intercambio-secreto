@@ -50,6 +50,8 @@ jobs:
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Subir el sitio
         uses: actions/upload-pages-artifact@v3
